@@ -1,24 +1,25 @@
 <?php
+// Inicio de sesión
 session_start();
 require_once 'config/conexion.php';
 
 $mensaje = "";
-
+// Verificar si el formulario ha sido enviado
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $usuario  = trim($_POST['usuario']);
     $password = trim($_POST['password']);
-
+    //
     if (!empty($usuario) && !empty($password)) {
-        $sql = "SELECT * FROM usuarios WHERE nombre=:usuario";
-        $stmt = $conexion->prepare($sql);
-        $stmt->execute([':usuario' => $usuario]);
-        $usuario_db = $stmt->fetch(PDO::FETCH_ASSOC);
+        $sql = "SELECT * FROM usuarios WHERE nombre=:usuario";// consulta SQL para obtener el usuario por nombre
+        $stmt = $conexion->prepare($sql);// Prepara la consulta SQL
+        $stmt->execute([':usuario' => $usuario]);// Ejecuta la consulta SQL con el valor proporcionado
+        $usuario_db = $stmt->fetch(PDO::FETCH_ASSOC);// Obtiene los datos del usuario de la base de datos
 
         // Verificación del hash cifrado con la contraseña ingresada
         if ($usuario_db && password_verify($password, $usuario_db['contrasena'])) {
-            $_SESSION['usuario_id'] = $usuario_db['id'];
-            $_SESSION['usuario']    = $usuario_db['nombre'];
-            header("Location: panel.php");
+            $_SESSION['usuario_id'] = $usuario_db['id'];// Almacena el ID del usuario en la sesión
+            $_SESSION['usuario']    = $usuario_db['nombre'];// Almacena el nombre del usuario en la sesión
+            header("Location: panel.php");// Si los datos de inicio son correctos redirige al usuario al panel después de iniciar sesión
             exit;
         } else {
             $mensaje = "Usuario o contraseña incorrectos.";

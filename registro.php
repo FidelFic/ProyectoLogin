@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
 //Verifica si los campos no están vacíos
     if (!empty($usuario) && !empty($email) && !empty($password))
     {
-        // Encriptación de la contraseña con el algoritmo hash nativo de PHP
+        // Encriptación de la contraseña con la función password_hash nativa de PHP, utilizando el algoritmo bcrypt
         $password_hashed = password_hash($password, PASSWORD_DEFAULT);
         try 
         {
