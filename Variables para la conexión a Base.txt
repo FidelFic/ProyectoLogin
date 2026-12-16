@@ -1,0 +1,31 @@
+// Variables para la conexión a Base de Datos dblogin de MySQL
+<?php 
+$host= "localhost"; //Servidor Local
+$dbuser= "root";  //Usuario root
+$dbpass= "";  //De forma predeterminada el usuario root no tiene contraseña, esta vacia
+$dbname= "dblogin"; //Nombre de la Base de Datos creada
+
+// Gestión de errores de exception y de Conexión con PDO
+
+/* 
+Creando conexión con PDO. 
+PDO. Extensión de PHP para establecer conexiones seguras a diferentes Gestores de Bases de Datos. Permite el uso de consultas preparadas (prepared statement) para prevenir o evitar ataques de Inyección SQL y permite además gestión de errores de excepción mediante atributos (PDO::ERRMODE_EXCEPTION)
+*/
+try 
+{
+    $conexion = new PDO("mysql:host=$host;dbname=$dbname", $dbuser, $dbpass);
+    $conexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    //echo "¡Conexión exitosa a la base de datos!";
+} 
+catch (PDOException $e)
+ {
+    die("Error de conexión a Base de Datos: " . $e->getMessage());
+}
+?>
+
+/* 
+EXPLICACIÓN
+
+Aquí se define la variable para la conexión a la base de datos y se utiliza PDO para establecer una conexión segura y se gestiona error de excepción mediante try y catch utilizando los parámetros de error PDO
+
+*/
