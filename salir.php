@@ -1,6 +1,6 @@
 // Salir
 <?php
-
+// Inicia la sesión para poder cerrarla
 session_start();
 session_unset();
 session_destroy();
