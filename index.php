@@ -56,8 +56,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <button type="submit">Ingresar</button>
         </form>
         <div class="enlaces">
-            <a href="registro.php">Crear Usuario</a> | 
-           // <a href="restablecer.php">¿Olvidaste tu contraseña?</a>
+            <a href="registro.php">Crear Usuario</a>
+            <a href="restablecer.php">¿Olvidaste tu contraseña?</a>
         </div>
     </div>
 </body>
